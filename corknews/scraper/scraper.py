@@ -1,5 +1,6 @@
 import requests
 from bs4 import BeautifulSoup
+import re
 
 def scrape_info( url: str ) -> BeautifulSoup:
 
@@ -26,8 +27,32 @@ def scrape_info( url: str ) -> BeautifulSoup:
     #     'time': time.get_text(strip=True) if time else 'Not found'
     # }
 
-    return soup.find_all("div")[0:10]
+    # Pull out a tags and search them for strings of words.
+    # Will pull out some junk but can embed and maybe use to
+    # find headlines???
 
+    content = soup.find('main',class_='mod-pancakes').find_all('a')
+
+    pattern = r'"((?:(?!https)[^"])*)"'
+    text = [re.findall(pattern, str(div))[0] for div in content if len(re.findall(pattern, str(div))[0].split(" ")) > 2]
+    # Use these headlines to search for articles, make chunks of these and maybe
+    # do an LLM call to parse HTML? Or do manual/package RAG?
+
+    for _ in text[:50]:
+        print(_)
+
+    return None
+
+# from sentence_transformers import SentenceTransformer
+
+# embedding_model = SentenceTransformer("All-MiniLM-L6-V2")
+# example_texts = [
+#     "The quick brown fox",
+#     "jumps over the lazy dog"
+# ]
+
+# embedding = embedding_model.encode(example_texts)
+# print(embedding.shape)
 
 def main() -> None:
     # Example usage

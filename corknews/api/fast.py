@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import pytz
 import datetime
+from scraper import scrape_info
 
 app = FastAPI()
 
@@ -23,6 +24,7 @@ def predict( url: str ):
     """
     # print("\n⭐️ Use case: predict")
 
+    scrape_info
 
     return { "greeting": "Scraped data goes here" }
 

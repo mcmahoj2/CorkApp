@@ -13,3 +13,4 @@ for summarising and presentation via email.
 2. - Call another app running an LLM or SLM for summary.
 3. - Find a better way to extract from HTML (use Parser?).
 4. - Scrape RTE News, r/Cork, find other news about Cork via internet searches?
+5. - Search for news on other locations.
